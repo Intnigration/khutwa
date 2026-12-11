@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>خطوة</title>
+<meta name="claude:search" content="خطوة تطبيق هادئ للعادات اليومية للمسلم: مسبحة إلكترونية يزداد هدفها تدريجيًا، آية يومية بمعناها، امتنان، عمل خير وسلسلة أيام. يشبه تطبيقات تتبع العادات مثل دولينجو لكن للأذكار.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F2F4EF;--card:#FFF;--ink:#17302A;--mute:#5E7068;--acc:#1F6B57;--gold:#B07D1C;--line:#D9DFD6;--ring:#DCE5DD;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1B18;--card:#172823;--ink:#E7EFEA;--mute:#93A89F;--acc:#52B596;--gold:#E0B34F;--line:#26403A;--ring:#22372F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1B18;--card:#172823;--ink:#E7EFEA;--mute:#93A89F;--acc:#52B596;--gold:#E0B34F;--line:#26403A;--ring:#22372F;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Naskh Arabic","Amiri","Geeza Pro","Segoe UI",Tahoma,sans-serif;max-width:480px;margin-inline:auto;padding:16px 16px 96px}
+h1,h2{font-weight:700;margin:0}h1{font-size:30px}h2{font-size:21px;margin-bottom:6px}
+.sub{color:var(--mute);font-size:15px;margin:2px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.ar{font-size:34px;line-height:1.8;text-align:center;margin:4px 0}
+.ref{color:var(--gold);font-size:14px;font-weight:700}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.chk{width:28px;height:28px;border-radius:50%;border:2px solid var(--acc);background:none;flex:none;color:#fff;font-size:16px;cursor:pointer}
+.chk.on{background:var(--acc)}
+.row span{flex:1}.row small{display:block;color:var(--mute)}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+button.pri{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer}
+.tap{display:block;margin:12px auto;width:230px;height:230px;border-radius:50%;border:0;cursor:pointer;color:var(--ink);font:700 56px system-ui,sans-serif;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--ring) 0);position:relative;-webkit-tap-highlight-color:transparent}
+.tap::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
+.tap b{position:relative}.tap:active::before{background:var(--bg)}
+.tap small{position:relative;display:block;font:15px "Noto Naskh Arabic","Geeza Pro",sans-serif;color:var(--mute)}
+.stats{display:flex;gap:8px}.stats div{flex:1;text-align:center;font-size:14px}.stats b{font:700 28px system-ui,sans-serif;display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:480px}
+nav button{flex:1;font:inherit;background:none;border:0;color:var(--mute);padding:10px;cursor:pointer}
+nav button.on{color:var(--acc);font-weight:700}
+.bar{height:8px;background:var(--ring);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav><div id="tabs"></div></nav>
+<script>
+// TODO: replace with verified Quran source + full adhkar (see HANDOFF.md)
+const VERSES=[
+{r:"سورة إبراهيم ٧",m:"إذا شكرتَ نعمة الله زادك منها.",a:"اذكر اليوم نعمة واحدة: صحتك أو بصرك أو نَفَسك."},
+{r:"سورة الرعد ٢٨",m:"بذكر الله تطمئن القلوب.",a:"اقرأ أذكارك اليوم ببطء واستشعر معناها."},
+{r:"سورة البقرة ١٥٢",m:"اذكروا الله يذكركم.",a:"أضف ذكرًا واحدًا قبل النوم."},
+{r:"سورة الشرح ٥-٦",m:"مع كل عسر يسر.",a:"تذكّر صعوبة تمرّ بها وثِق أنها ستزول."},
+{r:"سورة آل عمران ١٣٤",m:"المحسنون يكظمون غيظهم ويعفون عن الناس.",a:"تجاوز اليوم عن إزعاج صغير."},
+{r:"سورة الإسراء ٢٦-٢٧",m:"أعطِ القريب والمسكين حقهما ولا تُبذّر.",a:"تجنّب شراءً غير ضروري وتصدّق بقيمته."},
+{r:"سورة البقرة ١٩٥",m:"أحسنوا، فإن الله يحب المحسنين.",a:"افعل خيرًا واحدًا لا يراه أحد."}
+];
+const DEEDS=["ابتسم في وجه ثلاثة أشخاص.","اتصل بقريب لم تكلمه منذ مدة.","تصدّق بأي مبلغ على محتاج.","اشكر شخصًا ساعدك.","سامح أحدًا في قلبك.","ساعد أحدًا في البيت دون أن يطلب.","دوّن ما أنفقته اليوم."];
+const DHIKR=[
+{k:"sub",ar:"سُبْحَانَ اللَّهِ",en:"تنزيه الله"},
+{k:"ham",ar:"الْحَمْدُ لِلَّهِ",en:"الثناء على الله"},
+{k:"akb",ar:"اللَّهُ أَكْبَرُ",en:"الله أعظم من كل شيء"},
+{k:"ist",ar:"أَسْتَغْفِرُ اللَّهَ",en:"طلب المغفرة"},
+{k:"lai",ar:"لَا إِلَٰهَ إِلَّا اللَّهُ",en:"كلمة التوحيد"}
+];
+const KEY="khutwa";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayNum=s=>Math.floor(Date.parse(s+"T00:00:00Z")/864e5);
+let S={days:{},phrase:"sub",tab:"today"};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const D=()=>S.days[today()]||(S.days[today()]={morning:false,evening:false,count:0,gratitude:"",deed:false,verse:false});
+const done=d=>d&&(d.morning||d.evening||d.count>0||d.gratitude||d.deed||d.verse);
+const activeDays=()=>Object.keys(S.days).filter(k=>k!==today()&&done(S.days[k])).length;
+const target=()=>Math.min(100,20+activeDays());
+const level=()=>1+Math.floor(activeDays()/7);
+function streak(){let n=0,miss=0,t=dayNum(today());
+for(let i=0;i<400;i++){const k=new Date((t-i)*864e5).toISOString().slice(0,10);
+if(done(S.days[k]))n++;else if(i>0){miss++;if(miss>1)break}}return n}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const idx=a=>a[dayNum(today())%a.length];
+function row(key,label,sub){const on=D()[key];return `<div class="row"><button class="chk ${on?"on":""}" data-t="${key}" aria-label="${label}">${on?"✓":""}</button><span>${label}<small>${sub}</small></span></div>`}
+function viewToday(){const d=D(),v=idx(VERSES),dd=idx(DEEDS),tg=target();
+const items=[d.morning,d.evening,d.count>=tg,!!d.gratitude,d.deed,d.verse],pct=Math.round(items.filter(Boolean).length/items.length*100);
+return `<h1>اليوم</h1><p class="sub">خطوات صغيرة. المستوى ${level()} · ${streak()} يوم متتالٍ</p>
+<div class="card"><div class="bar"><i style="width:${pct}%"></i></div></div>
+<div class="card"><div class="ref">${v.r}</div><p style="font-size:20px;margin:6px 0">${esc(v.m)}</p><p class="sub">${esc(v.a)}</p>
+<button class="pri" data-t="verse">${d.verse?"تمت القراءة ✓":"تمت القراءة"}</button></div>
+<div class="card"><h2>الأذكار</h2>
+${row("morning","أذكار الصباح","بعد الفجر")}${row("evening","أذكار المساء","بعد العصر")}
+<div class="row"><button class="chk ${d.count>=tg?"on":""}" data-tab="tasbeeh" aria-label="افتح المسبحة">${d.count>=tg?"✓":""}</button><span>التسبيح<small>${d.count} من ${tg} اليوم</small></span></div></div>
+<div class="card"><h2>الامتنان</h2><label class="sub" for="g">شيء واحد في صحتك أو حياتك تشكر الله عليه</label>
+<input id="g" value="${esc(d.gratitude)}" placeholder="أحمد الله اليوم على…"></div>
+<div class="card"><h2>عمل خير واحد</h2>${row("deed",dd,"اضغط عند الإنجاز")}</div>`}
+function viewTasbeeh(){const d=D(),tg=target(),p=DHIKR.find(x=>x.k===S.phrase),pct=Math.min(100,d.count/tg*100);
+return `<h1>المسبحة</h1><p class="sub">هدف اليوم: ${tg}. يزداد كلما استمررت.</p>
+<div class="card"><div class="ar">${p.ar}</div><p class="sub" style="text-align:center">${p.en}</p>
+<select id="ph" aria-label="اختر الذكر">${DHIKR.map(x=>`<option value="${x.k}" ${x.k===S.phrase?"selected":""}>${x.ar}</option>`).join("")}</select>
+<button class="tap" id="tap" style="--p:${pct}" aria-label="عدّ"><b>${d.count}</b><small>من ${tg}</small></button>
+<div style="text-align:center"><button class="pri" id="rs" style="background:var(--mute)">تصفير اليوم</button></div></div>`}
+function viewProgress(){const days=Object.keys(S.days).filter(k=>done(S.days[k])).length,tot=Object.values(S.days).reduce((a,x)=>a+(x.count||0),0);
+return `<h1>التقدم</h1><p class="sub">تفويت يوم لا يصفّر تقدمك. يُسامَح يوم واحد.</p>
+<div class="card stats"><div><b>${level()}</b>المستوى</div><div><b>${streak()}</b>أيام متتالية</div><div><b>${days}</b>أيام نشطة</div></div>
+<div class="card stats"><div><b>${tot}</b>إجمالي الأذكار</div><div><b>${target()}</b>هدف اليوم</div></div>
+<div class="card"><h2>قريبًا</h2><p class="sub">تسبيح بعد الصلاة، هدف صدقة أسبوعي، حاسبة الزكاة، تذكير بصيام الاثنين والخميس.</p></div>`}
+function render(){const v={today:viewToday,tasbeeh:viewTasbeeh,progress:viewProgress}[S.tab]();
+document.getElementById("app").innerHTML=v;
+document.getElementById("tabs").innerHTML=[["today","اليوم"],["tasbeeh","التسبيح"],["progress","التقدم"]].map(t=>`<button data-tab="${t[0]}" class="${S.tab===t[0]?"on":""}">${t[1]}</button>`).join("");}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.tab){S.tab=b.dataset.tab;save();render();return}
+if(b.dataset.t){D()[b.dataset.t]=!D()[b.dataset.t];save();render();return}
+if(b.id==="tap"){D().count++;try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}save();render();return}
+if(b.id==="rs"){D().count=0;save();render()}});
+document.addEventListener("change",e=>{if(e.target.id==="ph"){S.phrase=e.target.value;save();render()}
+if(e.target.id==="g"){D().gratitude=e.target.value.trim();save();render()}});
+render();
+</script>
+</body>
+</html>
